@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1021">
+  <title>APEX AI — Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <button class="round-btn" id="historyBtn" aria-label="گفتگوهای قبلی" title="گفتگوهای قبلی">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.5a8.2 8.2 0 0 1-8.4 8.2 8.7 8.7 0 0 1-4.1-1l-4.2 1.1 1.1-4a8 8 0 1 1 15.6-4.3Z"/><path d="M8.2 10.1h7.6M8.2 13.5h5.1"/></svg>
+      </button>
+      <div class="brand"><span>APEX</span><b> AI</b></div>
+      <div class="top-actions">
+        <button class="plus-pill" id="upgradeBtn">Get Plus <span>✦</span></button>
+        <button class="round-btn menu-btn" id="menuBtn" aria-label="باز کردن منو" title="منو" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="conversation" id="conversation" aria-live="polite">
+      <div class="welcome" id="welcome">
+        <div class="welcome-mark">A</div>
+        <h1>چطور می‌تونم کمکت کنم؟</h1>
+        <p>هر چیزی می‌خوای بپرس...</p>
+      </div>
+    </main>
+
+    <div class="composer-wrap">
+      <div class="model-picker-wrap">
+        <label for="modelSelect">مدل هوش مصنوعی</label>
+        <select id="modelSelect" aria-label="انتخاب مدل"><option value="">در حال دریافت مدل‌ها...</option></select>
+        <span id="modelStatus" class="model-status">در حال اتصال به Dahl</span>
+      </div>
+      <form class="composer" id="chatForm">
+        <textarea id="messageInput" rows="1" placeholder="پیامت را بنویس..." aria-label="پیام شما"></textarea>
+        <button class="attach-btn" type="button" id="attachBtn" aria-label="افزودن فایل" title="افزودن فایل">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button class="send-btn" type="submit" id="sendBtn" aria-label="ارسال پیام" title="ارسال">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-5 14-2.5-5.5L5 12Z"/><path d="M11.5 13.5 19 5"/></svg>
+        </button>
+      </form>
+      <div class="disclaimer">APEX AI ممکن است اشتباه کند؛ پاسخ‌ها را بررسی کن.</div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-label="منوی اصلی" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-brand"><span class="mini-mark">A</span><span>APEX <b>AI</b></span></div>
+      <button class="icon-btn" id="closeMenuBtn" aria-label="بستن منو">✕</button>
+    </div>
+    <button class="drawer-new-chat" id="newChatBtn"><span>＋</span> گفت‌وگوی جدید</button>
+    <nav class="drawer-nav">
+      <button class="drawer-item" data-action="models"><span class="nav-icon">▦</span><span>لیست مدل‌ها</span></button>
+      <button class="drawer-item" data-action="image"><span class="nav-icon">▧</span><span>تولید تصویر</span><span class="soon-tag">به‌زودی</span></button>
+      <button class="drawer-item" data-action="video"><span class="nav-icon">▣</span><span>تولید ویدئو</span><span class="soon-tag">به‌زودی</span></button>
+      <button class="drawer-item" data-action="extensions"><span class="nav-icon">✣</span><span>افزونه‌ها</span></button>
+      <button class="drawer-item" data-action="project"><span class="nav-icon">▱</span><span>پروژه جدید</span></button>
+    </nav>
+    <div class="drawer-section-title">گفتگوهای اخیر</div>
+    <div class="drawer-history" id="drawerHistory"><p class="empty-history">هنوز گفت‌وگویی در این نشست ندارید.</p></div>
+    <div class="drawer-account-wrap">
+      <button class="account-button" id="accountBtn" aria-expanded="false">
+        <span class="account-avatar">●</span><span class="account-label"><b>حساب کاربری</b><small>APEX AI</small></span><span class="account-chevron">⌃</span>
+      </button>
+      <div class="account-menu" id="accountMenu" hidden>
+        <button data-account="plan">▣ <span>خرید بسته</span></button>
+        <button data-account="personalize">♙ <span>شخصی‌سازی</span></button>
+        <button data-account="support">◎ <span>پشتیبانی</span></button>
+        <button data-account="settings">⚙ <span>تنظیمات</span></button>
+        <button data-account="logout">↪ <span>خروج</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <section class="settings-modal" id="settingsModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-head"><h2 id="settingsTitle">تنظیمات APEX AI</h2><button class="icon-btn" id="closeSettingsBtn" aria-label="بستن">✕</button></div>
+      <div class="setting-row"><div><b>حالت نمایش</b><small>روشنایی محیط گفتگو</small></div><select id="themeSelect"><option value="dark">تیره</option><option value="midnight">نیمه‌شب</option></select></div>
+      <div class="setting-row"><div><b>ارسال با کلید Enter</b><small>با فعال بودن، Enter پیام را ارسال می‌کند.</small></div><input type="checkbox" id="enterSend" checked></div>
+      <div class="setting-row"><div><b>اندازه نوشته</b><small>اندازه متن گفتگو</small></div><select id="fontSizeSelect"><option value="15">معمولی</option><option value="17">بزرگ</option><option value="19">خیلی بزرگ</option></select></div>
+      <p class="settings-note">گفتگوها فقط در همین مرورگر ذخیره می‌شوند و دقیقاً ۳۰ روز پس از ساخته‌شدن هر گفتگو، حتی با فعالیت مجدد، خودکار حذف می‌شود.</p>
+    </div>
+  </section>
+
+  <aside class="toast" id="toast" role="status"></aside>
+  <input type="file" id="fileInput" accept="image/*" hidden>
+  <script src="script.js"></script>
+</body>
+</html>
