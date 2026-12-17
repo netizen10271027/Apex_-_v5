@@ -1,0 +1,15 @@
+/* Visual model cards inside Settings */
+.model-settings{margin-top:18px;padding-top:16px;border-top:1px solid #ffffff18}
+.model-settings h3{margin:0 0 5px;font-size:15px;color:#f3f5ff}
+.model-settings>p{margin:0 0 12px;color:#929bb8;font-size:11px;line-height:1.7}
+.model-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:250px;overflow:auto;padding:2px}
+.model-card{min-width:0;display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #ffffff18;border-radius:13px;background:#1a2338;color:#f3f5ff;text-align:right;cursor:pointer;transition:border-color .15s,background .15s}
+.model-card:hover{background:#222e49;border-color:#8b5cf6}
+.model-card[aria-pressed="true"]{border-color:#e33b4c;background:#342033;box-shadow:0 0 0 1px #e33b4c33}
+.model-card-logo{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:#ffffff0d;overflow:hidden;font-size:12px;font-weight:800;color:#e8eaff}
+.model-card-logo img{width:22px;height:22px;object-fit:contain}
+.model-card-copy{min-width:0;display:grid;gap:3px}
+.model-card-name{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.model-card-id{font-size:9px;color:#9aa5c0;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.model-settings-empty{font-size:12px;color:#929bb8;padding:12px}
+@media(max-width:390px){.model-settings-grid{grid-template-columns:1fr}}
